@@ -1,0 +1,33 @@
+SinglyLinkedListNode* mergeLists(SinglyLinkedListNode* head1, SinglyLinkedListNode* head2) {
+    struct SinglyLinkedListNode *head=NULL;
+    struct SinglyLinkedListNode *tail=NULL;
+    struct SinglyLinkedListNode *temp1=head1;
+    struct SinglyLinkedListNode *temp2=head2;
+    while(temp1!=NULL && temp2!=NULL){
+        struct SinglyLinkedListNode *selected;
+        if(temp1->data<=temp2->data){
+            selected=temp1;
+            temp1=temp1->next;
+        }
+        else{
+            selected=temp2;
+            temp2=temp2->next;
+        }
+        if(head==NULL){
+            head=selected;
+            tail=selected;
+        }
+        else{
+            tail->next=selected;
+            tail=selected;
+        }
+    }
+    if(temp1!=NULL){
+        tail->next=temp1;
+    }
+    if(temp2!=NULL){
+        tail->next=temp2;
+    }
+    return head;
+
+}
